@@ -510,8 +510,8 @@
     const tgl = srcUpdated ? new Date(srcUpdated).toLocaleString('id-ID', {dateStyle:'medium', timeStyle:'short'}) : '';
     const bc = BC.size ? ` · ${num(BC.size)} barcode` : '';
     statusEl.textContent = srcServer
-      ? `✅ Data harga${tgl ? ' diperbarui ' + tgl : ''} — ${num(DATA.length)} barang${bc}. Siap scan / ketik.`
-      : `📄 Data dari browser ini — ${num(DATA.length)} barang${bc}. Siap scan / ketik.`;
+      ? `✅ Data harga${tgl ? ' diperbarui ' + tgl : ''} — ${num(DATA.length)} barang.`
+      : `📄 Data dari browser ini — ${num(DATA.length)} barang.`;
   }
 
   // =====================================================
