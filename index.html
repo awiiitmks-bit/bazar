@@ -627,7 +627,7 @@
 
   $('newBtn').onclick = () => {
     if (!cart.length) return;
-    if (!confirm('Kosongkan semua barang dan mulai dari awal?')) return;
+    if (!confirm('Kosongkan semua barang ?')) return;
     cart = []; saveCart(); renderCart(); hideSuggest(); q.value=''; toast('Siap untuk transaksi baru');
     if (!COARSE) q.focus();
   };
@@ -743,8 +743,8 @@
     const body = $('lbody');
     if (!DATA.length){ body.innerHTML = '<div class="empty">Belum ada data harga.</div>'; $('lcount').textContent=''; return; }
     const rows = lfiltered.slice(0, lshown);
-    $('lcount').textContent = lhit ? `Hasil scan: ${lfiltered.length} barang. Ketuk baris untuk menambahkan ke keranjang`
-      : `${lfiltered.length.toLocaleString('id-ID')} barang. Ketuk baris untuk menambahkan` + (lfiltered.length>rows.length ? ` (tampil ${rows.length})` : '');
+    $('lcount').textContent = lhit ? `Hasil scan: ${lfiltered.length} item. Ketuk baris untuk menambahkan ke keranjang`
+      : `${lfiltered.length.toLocaleString('id-ID')} item. Ketuk baris untuk menambahkan` + (lfiltered.length>rows.length ? ` (tampil ${rows.length})` : '');
     if (!rows.length){ body.innerHTML = '<div class="empty">Tidak ada barang yang cocok.</div>'; return; }
     body.innerHTML = '<table><thead><tr><th>Barang</th><th class="num">Qty</th><th class="num">Harga</th></tr></thead><tbody>' +
       rows.map((r,i)=>`<tr class="clickable${lhit?' hit':''}" data-i="${i}"><td>${esc(r.descp)}<div class="sub">${esc(r.plu)}${r.ket?' · '+esc(r.ket):''}</div></td><td class="num">${r.qty.toLocaleString('id-ID')}</td><td class="num"><b>${rp(r.price)}</b>${r.disc?`<div class="sub">Disc ${r.disc}%</div>`:''}</td></tr>`).join('') +
