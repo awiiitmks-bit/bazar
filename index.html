@@ -510,7 +510,7 @@
     const tgl = srcUpdated ? new Date(srcUpdated).toLocaleString('id-ID', {dateStyle:'medium', timeStyle:'short'}) : '';
     const bc = BC.size ? ` · ${num(BC.size)} barcode` : '';
     statusEl.textContent = srcServer
-      ? `✅ Data harga${tgl ? ' diperbarui ' + tgl : ''} — ${num(DATA.length)} barang.`
+      ? `✅ Data harga${tgl ? ' diperbarui ' + tgl : ''} — ${num(DATA.length)} item.`
       : `📄 Data dari browser ini — ${num(DATA.length)} barang.`;
   }
 
